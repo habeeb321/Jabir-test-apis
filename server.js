@@ -35,13 +35,26 @@ app.post('/users', (req, res) => {
   res.status(201).json(newUser);
 });
 
-// ✅ PUT (Update existing user)
+// ✅ PUT (Replace existing user)
 app.put('/users/:id', (req, res) => {
   const user = users.find(u => u.id === parseInt(req.params.id));
   if (!user) return res.status(404).json({ message: 'User not found' });
 
-  user.name = req.body.name || user.name;
-  user.email = req.body.email || user.email;
+  // PUT = replace all fields
+  user.name = req.body.name;
+  user.email = req.body.email;
+  res.json(user);
+});
+
+// ✅ PATCH (Partially update existing user)
+app.patch('/users/:id', (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) return res.status(404).json({ message: 'User not found' });
+
+  // PATCH = update only the provided fields
+  if (req.body.name !== undefined) user.name = req.body.name;
+  if (req.body.email !== undefined) user.email = req.body.email;
+
   res.json(user);
 });
 
